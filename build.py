@@ -215,10 +215,9 @@ pages.append(page("/", "SLG | Off Market Private Jet Advisory for Family Offices
 <a class="link" href="/private-register/">Request access</a>
 </div>
 <div class="register-teaser">
-<div class="row"><span class="cat">G650ER</span><span class="meta">2019 · three zones</span></div>
-<div class="row"><span class="cat">G650ER</span><span class="meta">2017 · Block 3</span></div>
+<div class="row"><span class="cat">G550</span><span class="meta">2019 · under 750 hours</span></div>
 <div class="row"><span class="cat">Falcon 2000LXS</span><span class="meta">2022 · one owner</span></div>
-<div class="row"><span class="cat">Challenger 605</span><span class="meta">2015 · 11 seats</span></div>
+<div class="row"><span class="cat">Global XRS</span><span class="meta">2007 · 13 seats</span></div>
 </div>
 </div></section>
 
@@ -285,13 +284,12 @@ pages.append(page("/journal/", "Journal | SLG Private Aviation Advisory",
 ''', current="/journal/", og="columns"))
 
 # ---------------- PRIVATE REGISTER ----------------
-# Off market sale only. Mirrors active Sale rows of Master CRM > Deals.
+# Mirrors active Sale rows of Master CRM > Deals: off market only, plus on market aircraft where SLG has direct owner access (Global XRS, Tugce 3 Dec 2026).
 # (Category, Model, Year, Profile). Never publish prices, serials, seller names or location (released after LOI).
 REGISTER = [
-    ("Ultra-long-range", "Gulfstream G650ER", "2019", "2,000 hours · HUD · Ka-band · 13 seats, three zones"),
-    ("Ultra-long-range", "Gulfstream G650ER", "2017", "Under 1,700 hours · Block 3 · Ka-band · 14 seats"),
+    ("Ultra-long-range", "Gulfstream G550", "2019", "Under 750 hours · engines and APU on JSSI · Jetwave · 16 seats"),
     ("Large cabin", "Dassault Falcon 2000LXS", "2022", "One owner since new · hangared · Ka-band · 10 seats"),
-    ("Large cabin", "Bombardier Challenger 605", "2015", "Under 2,900 hours · 96-month inspection 2023 · 11 seats"),
+    ("Long-range", "Bombardier Global XRS", "2007", "Engines on Rolls-Royce CorporateCare · Ka-band · 13 seats"),
 ]
 rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in REGISTER)
 
@@ -299,12 +297,15 @@ rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for 
 # (Category, Model, Year, Requirement)
 WANTED = [
     ("Ultra-long-range", "Bombardier Global 5500 / 6500 / 7500 / 8000", "In service 2020 or later", "For a principal · under 3,500 hours · on programmes"),
+    ("Ultra-long-range", "Bombardier Global 7500", "2023 to 2024", "For a corporate buyer · EASA registered · based in Europe"),
     ("Ultra-long-range", "Gulfstream G550", "2017 to 2019", "For a principal"),
-    ("Long-range", "Bombardier Global XRS", "Any", "For a principal"),
+    ("Long-range", "Bombardier Global XRS", "Any", "Two principals"),
+    ("Large cabin", "Bombardier Challenger 604", "Any", "For a principal"),
     ("Large cabin", "Bombardier Challenger 605", "2015 or newer", "Two principals"),
     ("Large cabin", "Embraer Legacy 650", "2014 or newer", "For a principal"),
     ("Super-midsize", "Bombardier Challenger 3500", "2023 or newer", "Two principals"),
-    ("Light", "Embraer Phenom 300", "Any", "Two principals"),
+    ("Midsize", "Cessna Citation Excel / XLS", "Any", "For a principal · EASA · engines on programme"),
+    ("Light", "Embraer Phenom 300E", "Any", "For a principal"),
 ]
 wanted_rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in WANTED)
 pages.append(page("/private-register/", "Off Market Private Jets for Sale | The Private Register | SLG",
@@ -316,7 +317,7 @@ pages.append(page("/private-register/", "Off Market Private Jets for Sale | The 
 <p class="lede">Aircraft offered privately, never advertised. Basic details are shared first and specifications follow under NDA. Serial, registration and location are released only after a letter of intent.</p>
 </section>
 <section class="wrap">
-<h2 class="mb-24">Available off market</h2>
+<h2 class="mb-24">Available</h2>
 <table class="register"><thead><tr><th scope="col">Category</th><th scope="col">Model</th><th scope="col">Year</th><th scope="col">Profile</th></tr></thead>
 <tbody>{rows}</tbody></table>
 <p class="small mt-24">Aircraft withdrawn from sale are removed without notice.</p>
