@@ -215,9 +215,7 @@ pages.append(page("/", "SLG | Off Market Private Jet Advisory for Family Offices
 <a class="link" href="/private-register/">Request access</a>
 </div>
 <div class="register-teaser">
-<div class="row"><span class="cat">G550</span><span class="meta">2019 · under 750 hours</span></div>
-<div class="row"><span class="cat">Falcon 2000LXS</span><span class="meta">2022 · one owner</span></div>
-<div class="row"><span class="cat">Global XRS</span><span class="meta">2007 · 13 seats</span></div>
+<div class="row"><span class="cat">Currently</span><span class="meta">No aircraft offered at present. Introductions by request.</span></div>
 </div>
 </div></section>
 
@@ -284,29 +282,26 @@ pages.append(page("/journal/", "Journal | SLG Private Aviation Advisory",
 ''', current="/journal/", og="columns"))
 
 # ---------------- PRIVATE REGISTER ----------------
-# Mirrors active Sale rows of Master CRM > Deals: off market only, plus on market aircraft where SLG has direct owner access (Global XRS, Tugce 3 Dec 2026).
+# Mirrors active Sale rows of Master CRM > Deals (off market only, market check passed). Empty until an aircraft clears the listing check.
 # (Category, Model, Year, Profile). Never publish prices, serials, seller names or location (released after LOI).
 REGISTER = [
-    ("Ultra-long-range", "Gulfstream G550", "2019", "Under 750 hours · engines and APU on JSSI · Jetwave · 16 seats"),
-    ("Large cabin", "Dassault Falcon 2000LXS", "2022", "One owner since new · hangared · Ka-band · 10 seats"),
-    ("Long-range", "Bombardier Global XRS", "2007", "Engines on Rolls-Royce CorporateCare · Ka-band · 13 seats"),
 ]
 rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in REGISTER)
 
-# Mirrors Acquisition rows of Master CRM > Deals: what our buyers are looking for.
+# Mirrors Acquisition rows of Master CRM > Deals (updated 15 Dec 2026): what our buyers are looking for.
 # (Category, Model, Year, Requirement)
 WANTED = [
-    ("Ultra-long-range", "Bombardier Global 5500 / 6500 / 7500 / 8000", "In service 2020 or later", "For a principal · under 3,500 hours · on programmes"),
-    ("Ultra-long-range", "Bombardier Global 7500", "2023 to 2024", "For a corporate buyer · EASA registered · based in Europe"),
-    ("Ultra-long-range", "Gulfstream G550", "2017 to 2019", "For a principal"),
-    ("Long-range", "Bombardier Global XRS", "Any", "Two principals"),
-    ("Large cabin", "Bombardier Challenger 604", "Any", "For a principal"),
-    ("Large cabin", "Bombardier Challenger 605", "2015 or newer", "Two principals"),
-    ("Large cabin", "Embraer Legacy 650", "2014 or newer", "For a principal"),
-    ("Super-midsize", "Bombardier Challenger 3500", "2023 or newer", "Two principals"),
+    ("Ultra-long-range", "Gulfstream G550", "2019 or newer", "For a principal · off market only"),
+    ("Ultra-long-range", "Gulfstream G650ER", "2019 or newer", "For a principal · off market only"),
+    ("Long-range", "Bombardier Global XRS", "Any", "Off market only · fair price"),
+    ("Large cabin", "Bombardier Challenger 604", "Any", "Off market only · fair price"),
+    ("Large cabin", "Bombardier Challenger 605", "2015 or newer", "Two principals · off market only"),
+    ("Super-midsize", "Bombardier Challenger 3500", "2025 or newer", "Two principals"),
+    ("Large cabin", "Embraer Legacy 650", "2014 or newer, up to USD 15M", "For a principal"),
     ("Midsize", "Cessna Citation Excel / XLS", "Any", "For a principal · EASA · engines on programme"),
-    ("Light", "Embraer Phenom 300E", "Any", "For a principal"),
+    ("Light", "Embraer Phenom 300E", "2018 to 2024", "Off market only"),
 ]
+available_block = ('<table class="register"><thead><tr><th scope="col">Category</th><th scope="col">Model</th><th scope="col">Year</th><th scope="col">Profile</th></tr></thead><tbody>' + rows + '</tbody></table>') if REGISTER else '<p class="body">No aircraft are offered at present. Introductions are made by request.</p>'
 wanted_rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in WANTED)
 pages.append(page("/private-register/", "Off Market Private Jets for Sale | The Private Register | SLG",
  "Off market long-range private jets offered privately by their owners. Details released under NDA to verified principals and their advisers.",
@@ -318,8 +313,7 @@ pages.append(page("/private-register/", "Off Market Private Jets for Sale | The 
 </section>
 <section class="wrap">
 <h2 class="mb-24">Available</h2>
-<table class="register"><thead><tr><th scope="col">Category</th><th scope="col">Model</th><th scope="col">Year</th><th scope="col">Profile</th></tr></thead>
-<tbody>{rows}</tbody></table>
+{available_block}
 <p class="small mt-24">Aircraft withdrawn from sale are removed without notice.</p>
 </section>
 <section class="wrap" style="padding-top:96px;padding-bottom:128px">
