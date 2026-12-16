@@ -215,7 +215,7 @@ pages.append(page("/", "SLG | Off Market Private Jet Advisory for Family Offices
 <a class="link" href="/private-register/">Request access</a>
 </div>
 <div class="register-teaser">
-<div class="row"><span class="cat">Currently</span><span class="meta">No aircraft offered at present. Introductions by request.</span></div>
+<div class="row"><span class="cat">Currently</span><span class="meta">Four aircraft available under NDA. Introductions by request.</span></div>
 </div>
 </div></section>
 
@@ -285,6 +285,10 @@ pages.append(page("/journal/", "Journal | SLG Private Aviation Advisory",
 # Mirrors active Sale rows of Master CRM > Deals (off market only, market check passed). Empty until an aircraft clears the listing check.
 # (Category, Model, Year, Profile). Never publish prices, serials, seller names or location (released after LOI).
 REGISTER = [
+    ("Large cabin", "Bombardier Global XRS", "2007", "Available under NDA"),
+    ("Large cabin", "Bombardier Challenger 605", "2008", "Available under NDA"),
+    ("Large cabin", "Embraer Legacy 650", "2012", "Available under NDA"),
+    ("Ultra-long-range", "Gulfstream G550", "2020", "Available under NDA"),
 ]
 rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in REGISTER)
 
