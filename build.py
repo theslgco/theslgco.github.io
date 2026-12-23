@@ -215,7 +215,7 @@ pages.append(page("/", "SLG | Off Market Private Jet Advisory for Family Offices
 <a class="link" href="/private-register/">Request access</a>
 </div>
 <div class="register-teaser">
-<div class="row"><span class="cat">Currently</span><span class="meta">Four aircraft available under NDA. Introductions by request.</span></div>
+<div class="row"><span class="cat">Currently</span><span class="meta">Six aircraft available under NDA. Introductions by request.</span></div>
 </div>
 </div></section>
 
@@ -285,21 +285,20 @@ pages.append(page("/journal/", "Journal | SLG Private Aviation Advisory",
 # Mirrors active Sale rows of Master CRM > Deals (off market only, market check passed). Empty until an aircraft clears the listing check.
 # (Category, Model, Year, Profile). Never publish prices, serials, seller names or location (released after LOI).
 REGISTER = [
-    ("Large cabin", "Bombardier Global XRS", "2007", "Available under NDA"),
     ("Large cabin", "Bombardier Challenger 605", "2008", "Available under NDA"),
-    ("Large cabin", "Embraer Legacy 650", "2012", "Available under NDA"),
-    ("Ultra-long-range", "Gulfstream G550", "2020", "Available under NDA"),
+    ("Large cabin", "Embraer Legacy 650", "2013", "Available under NDA"),
+    ("Midsize", "Gulfstream G450", "2015", "Available under NDA"),
+    ("Ultra-long-range", "Gulfstream G650ER", "2019", "Available under NDA"),
+    ("Ultra-long-range", "Bombardier Global 7500", "2022", "Available under NDA"),
+    ("Ultra-long-range", "Bombardier Global 8000", "2026", "Available under NDA"),
 ]
 rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in REGISTER)
 
 # Mirrors Acquisition rows of Master CRM > Deals (updated 15 Dec 2026): what our buyers are looking for.
 # (Category, Model, Year, Requirement)
 WANTED = [
-    ("Large cabin", "Bombardier Challenger 605", "2015 or newer", "Two principals · off market only"),
-    ("Ultra-long-range", "Gulfstream G550", "2019 or newer", "For a principal · off market only"),
-    ("Ultra-long-range", "Gulfstream G650ER", "2019 or newer", "For a principal · off market only"),
-    ("Large cabin", "Embraer Legacy 650", "2014 or newer, up to USD 15M", "For a principal"),
-    ("Midsize", "Cessna Citation XLS+", "Any", "For a principal · EASA · engines on programme"),
+    ("Large cabin", "Bombardier Challenger 605", "2015 or newer", "For a principal · off market only"),
+    ("Ultra-long-range", "Gulfstream G650 / G650ER", "2017 or newer", "For a principal · off market only"),
 ]
 available_block = ('<table class="register"><thead><tr><th scope="col">Category</th><th scope="col">Model</th><th scope="col">Year</th><th scope="col">Profile</th></tr></thead><tbody>' + rows + '</tbody></table>') if REGISTER else '<p class="body">Currently sourcing off-market aircraft for qualified principals. Details are shared under NDA on introduction.</p>'
 wanted_rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in WANTED)
