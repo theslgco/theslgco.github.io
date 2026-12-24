@@ -298,7 +298,6 @@ rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for 
 # (Category, Model, Year, Requirement)
 WANTED = [
     ("Large cabin", "Bombardier Challenger 605", "2015 or newer", "For a principal · off market only"),
-    ("Ultra-long-range", "Gulfstream G650 / G650ER", "2017 or newer", "For a principal · off market only"),
 ]
 available_block = ('<table class="register"><thead><tr><th scope="col">Category</th><th scope="col">Model</th><th scope="col">Year</th><th scope="col">Profile</th></tr></thead><tbody>' + rows + '</tbody></table>') if REGISTER else '<p class="body">Currently sourcing off-market aircraft for qualified principals. Details are shared under NDA on introduction.</p>'
 wanted_rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in WANTED)
