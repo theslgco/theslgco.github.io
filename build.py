@@ -296,11 +296,10 @@ rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for 
 
 # Mirrors Acquisition rows of Master CRM > Deals (updated 15 Dec 2026): what our buyers are looking for.
 # (Category, Model, Year, Requirement)
-WANTED = [
-    ("Large cabin", "Bombardier Challenger 605", "2015 or newer", "For a principal · off market only"),
-]
+WANTED = []
 available_block = ('<table class="register"><thead><tr><th scope="col">Category</th><th scope="col">Model</th><th scope="col">Year</th><th scope="col">Profile</th></tr></thead><tbody>' + rows + '</tbody></table>') if REGISTER else '<p class="body">Currently sourcing off-market aircraft for qualified principals. Details are shared under NDA on introduction.</p>'
 wanted_rows = "".join(f"<tr><td>{a}</td><td>{m}</td><td>{b}</td><td>{c}</td></tr>" for a, m, b, c in WANTED)
+wanted_block = ('<table class="register"><thead><tr><th scope="col">Category</th><th scope="col">Model</th><th scope="col">Year</th><th scope="col">Requirement</th></tr></thead><tbody>' + wanted_rows + '</tbody></table>') if WANTED else '<p class="body">No open requests at the moment. New requirements are added as they arrive.</p>'
 pages.append(page("/private-register/", "Off Market Private Jets for Sale | The Private Register | SLG",
  "Off market long-range private jets offered privately by their owners. Details released under NDA to verified principals and their advisers.",
  f'''
@@ -317,8 +316,7 @@ pages.append(page("/private-register/", "Off Market Private Jets for Sale | The 
 <section class="wrap" style="padding-top:96px;padding-bottom:128px">
 <h2 class="mb-24">Wanted</h2>
 <p class="body mb-24">Our buyers are looking for the aircraft below. If you own one and would consider a quiet sale, <a href="/sell/">speak to us in confidence</a>.</p>
-<table class="register"><thead><tr><th scope="col">Category</th><th scope="col">Model</th><th scope="col">Year</th><th scope="col">Requirement</th></tr></thead>
-<tbody>{wanted_rows}</tbody></table>
+{wanted_block}
 </section>
 <section class="dark"><div class="wrap section two top">
 <div>
