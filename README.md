@@ -14,5 +14,5 @@ This regenerates every page, the sitemap, robots.txt and the redirects from the 
 
 - Styles: `assets/css/site.css` (brand tokens at the top, matching the SLG brand sheet).
 - Photographs: Unsplash licence, listed in `PHOTOS` in `build.py` and credited on `/credits/`.
-- Forms: delivered to info@theslg.co by FormSubmit (free, no account). The first submission triggers a one-time activation email to info@theslg.co.
+- Forms: delivered to office@theslg.co by FormSubmit (free, no account). The first submission triggers a one-time activation email to office@theslg.co.
 - The Private Register table: edit `REGISTER` in `build.py`. Never publish prices, serials or seller names there.

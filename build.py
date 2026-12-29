@@ -5,7 +5,7 @@ import json, os, textwrap
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://www.theslg.co"
-EMAIL = "info@theslg.co"
+EMAIL = "office@theslg.co"
 FORM_ACTION = f"https://formsubmit.co/{EMAIL}"
 
 def img(pid, w=2400):
